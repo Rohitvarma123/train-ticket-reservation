@@ -1,18 +1,16 @@
 {
-  "taskDefinitionArn": "arn:aws:ecs:ap-northeast-1:422261031406:task-definition/task:1",
+  "taskDefinitionArn": "arn:aws:ecs:ap-south-1:777292570554:task-definition/my-task:1",
   "containerDefinitions": [
     {
-      "name": "container",
-      "image": "422261031406.dkr.ecr.ap-northeast-1.amazonaws.com/ecr-repo@sha256:800da322feb08dae7c85e7329c8b96b8d6a95a797c09af615bf94f24d0ba89af",
+      "name": "Main",
+      "image": "777292570554.dkr.ecr.ap-south-1.amazonaws.com/ecr-repo@sha256:c63c15a17207566edf7bde4391c8f9c7c9d0edca9b05bf4f40fea4f83fc0cfdc",
       "cpu": 2048,
-      "memory": 4096,
-      "memoryReservation": 3072,
       "portMappings": [
         {
-          "containerPort": 8080,
-          "hostPort": 8080,
+          "containerPort": 80,
+          "hostPort": 80,
           "protocol": "tcp",
-          "name": "container-8080-tcp",
+          "name": "main-80-tcp",
           "appProtocol": "http"
         }
       ],
@@ -25,9 +23,9 @@
       "logConfiguration": {
         "logDriver": "awslogs",
         "options": {
-          "awslogs-group": "/ecs/task",
+          "awslogs-group": "/ecs/my-task",
           "awslogs-create-group": "true",
-          "awslogs-region": "ap-northeast-1",
+          "awslogs-region": "ap-south-1",
           "awslogs-stream-prefix": "ecs"
         },
         "secretOptions": []
@@ -35,9 +33,9 @@
       "systemControls": []
     }
   ],
-  "family": "task",
-  "taskRoleArn": "arn:aws:iam::422261031406:role/ECS-role-622e1ad1-todayrolecs-1",
-  "executionRoleArn": "arn:aws:iam::422261031406:role/ecsTaskExecutionRole",
+  "family": "my-task",
+  "taskRoleArn": "arn:aws:iam::777292570554:role/ECS-role-9729fdfb",
+  "executionRoleArn": "arn:aws:iam::777292570554:role/ecsTaskExecutionRole",
   "networkMode": "awsvpc",
   "revision": 1,
   "volumes": [],
@@ -77,22 +75,20 @@
   "placementConstraints": [],
   "compatibilities": [
     "EC2",
-    "FARGATE",
-    "MANAGED_INSTANCES"
+    "MANAGED_INSTANCES",
+    "FARGATE"
   ],
   "runtimePlatform": {
     "cpuArchitecture": "X86_64",
     "operatingSystemFamily": "LINUX"
   },
   "requiresCompatibilities": [
-    "EC2",
-    "FARGATE",
-    "MANAGED_INSTANCES"
+    "FARGATE"
   ],
   "cpu": "2048",
-  "memory": "8192",
-  "registeredAt": "2026-07-30T11:03:42.450Z",
-  "registeredBy": "arn:aws:iam::422261031406:user/user",
+  "memory": "5120",
+  "registeredAt": "2026-12-25T05:16:52.208Z",
+  "registeredBy": "arn:aws:iam::777292570554:user/rohit1",
   "enableFaultInjection": false,
   "tags": []
 }
